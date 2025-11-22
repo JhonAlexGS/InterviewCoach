@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Coach - Prepárate para tu Entrevista Técnica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>💼 Interview Coach</h1>
+            <p class="subtitle">Entrena y mejora tus habilidades para entrevistas técnicas</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <button class="nav-btn active" data-section="home">Inicio</button>
+            <button class="nav-btn" data-section="study">Estudio</button>
+            <button class="nav-btn" data-section="practice">Práctica</button>
+            <button class="nav-btn" data-section="stats">Estadísticas</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Sección de Inicio -->
+        <section id="home" class="section active">
+            <div class="welcome-card">
+                <h2>Bienvenido a Interview Coach</h2>
+                <p>Mejora tus habilidades técnicas practicando preguntas de entrevista en diferentes áreas y niveles de dificultad.</p>
+
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <h3 id="total-answered">0</h3>
+                        <p>Preguntas Respondidas</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="avg-score">0%</h3>
+                        <p>Promedio de Aciertos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="current-streak">0</h3>
+                        <p>Racha Actual</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Áreas de Práctica Disponibles</h3>
+                    <div class="categories-grid">
+                        <div class="category-card" data-category="frontend">
+                            <span class="icon">🎨</span>
+                            <h4>Frontend</h4>
+                            <p>HTML, CSS, JavaScript, React, Vue</p>
+                        </div>
+                        <div class="category-card" data-category="backend">
+                            <span class="icon">⚙️</span>
+                            <h4>Backend</h4>
+                            <p>Node.js, Python, Java, APIs REST</p>
+                        </div>
+                        <div class="category-card" data-category="database">
+                            <span class="icon">💾</span>
+                            <h4>Bases de Datos</h4>
+                            <p>SQL, NoSQL, MongoDB, PostgreSQL</p>
+                        </div>
+                        <div class="category-card" data-category="devops">
+                            <span class="icon">🚀</span>
+                            <h4>DevOps</h4>
+                            <p>Docker, CI/CD, Kubernetes, Git</p>
+                        </div>
+                        <div class="category-card" data-category="cloud">
+                            <span class="icon">☁️</span>
+                            <h4>Cloud</h4>
+                            <p>AWS, Azure, GCP, Serverless</p>
+                        </div>
+                        <div class="category-card" data-category="ai">
+                            <span class="icon">🤖</span>
+                            <h4>IA & ML</h4>
+                            <p>Machine Learning, Deep Learning</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="navigateTo('practice')">Comenzar Práctica</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Estudio -->
+        <section id="study" class="section">
+            <div class="study-header">
+                <h2>Material de Estudio</h2>
+                <p>Prepárate con guías completas de cada área técnica antes de realizar las prácticas</p>
+            </div>
+
+            <div class="study-categories">
+                <div class="study-category-selector">
+                    <button class="study-cat-btn active" data-study-category="frontend">
+                        <span class="icon">🎨</span>
+                        Frontend
+                    </button>
+                    <button class="study-cat-btn" data-study-category="backend">
+                        <span class="icon">⚙️</span>
+                        Backend
+                    </button>
+                    <button class="study-cat-btn" data-study-category="database">
+                        <span class="icon">💾</span>
+                        Bases de Datos
+                    </button>
+                    <button class="study-cat-btn" data-study-category="devops">
+                        <span class="icon">🚀</span>
+                        DevOps
+                    </button>
+                    <button class="study-cat-btn" data-study-category="cloud">
+                        <span class="icon">☁️</span>
+                        Cloud
+                    </button>
+                    <button class="study-cat-btn" data-study-category="ai">
+                        <span class="icon">🤖</span>
+                        IA & ML
+                    </button>
+                </div>
+
+                <div class="study-content-container">
+                    <div class="study-content active" id="study-frontend">
+                        <!-- Contenido de Frontend -->
+                    </div>
+                    <div class="study-content" id="study-backend">
+                        <!-- Contenido de Backend -->
+                    </div>
+                    <div class="study-content" id="study-database">
+                        <!-- Contenido de Database -->
+                    </div>
+                    <div class="study-content" id="study-devops">
+                        <!-- Contenido de DevOps -->
+                    </div>
+                    <div class="study-content" id="study-cloud">
+                        <!-- Contenido de Cloud -->
+                    </div>
+                    <div class="study-content" id="study-ai">
+                        <!-- Contenido de AI -->
+                    </div>
+                </div>
+
+                <div class="study-actions">
+                    <button class="btn-primary" onclick="navigateTo('practice')">Ir a Práctica</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Práctica -->
+        <section id="practice" class="section">
+            <div class="practice-setup">
+                <h2>Configurar Sesión de Práctica</h2>
+
+                <div class="setup-form">
+                    <div class="form-group">
+                        <label>Selecciona una Categoría</label>
+                        <select id="category-select">
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="database">Bases de Datos</option>
+                            <option value="devops">DevOps</option>
+                            <option value="cloud">Servicios Cloud</option>
+                            <option value="ai">IA & Machine Learning</option>
+                            <option value="mixed">Mixto (Todas las áreas)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nivel de Dificultad</label>
+                        <select id="difficulty-select">
+                            <option value="junior">Junior (Básico)</option>
+                            <option value="mid">Mid-Level (Intermedio)</option>
+                            <option value="senior">Senior (Avanzado)</option>
+                            <option value="mixed">Mixto (Todos los niveles)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Preguntas</label>
+                        <select id="questions-count">
+                            <option value="5">5 preguntas</option>
+                            <option value="10" selected>10 preguntas</option>
+                            <option value="15">15 preguntas</option>
+                            <option value="20">20 preguntas</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" onclick="startPractice()">Iniciar Práctica</button>
+                </div>
+            </div>
+
+            <div class="quiz-container" style="display: none;">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span class="question-counter">Pregunta <span id="current-question">1</span> de <span id="total-questions">10</span></span>
+                        <span class="category-badge" id="current-category"></span>
+                        <span class="difficulty-badge" id="current-difficulty"></span>
+                    </div>
+                    <div class="quiz-score">
+                        Correctas: <span id="correct-count">0</span> | Incorrectas: <span id="incorrect-count">0</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quiz-progress"></div>
+                </div>
+
+                <div class="question-card">
+                    <h3 id="question-text"></h3>
+                    <div class="options-container" id="options-container"></div>
+
+                    <div class="feedback" id="feedback" style="display: none;">
+                        <p id="feedback-text"></p>
+                        <p class="explanation" id="explanation"></p>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="btn-secondary" id="submit-btn" onclick="submitAnswer()">Enviar Respuesta</button>
+                        <button class="btn-primary" id="next-btn" onclick="nextQuestion()" style="display: none;">Siguiente Pregunta</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-container" style="display: none;">
+                <h2>Resultados de la Práctica</h2>
+                <div class="results-summary">
+                    <div class="result-card">
+                        <h3 id="final-score">0%</h3>
+                        <p>Puntuación Final</p>
+                    </div>
+                    <div class="result-card">
+                        <h3 id="final-correct">0</h3>
+                        <p>Respuestas Correctas</p>
+                    </div>
+                    <div class="result-card">
+                        <h3 id="final-incorrect">0</h3>
+                        <p>Respuestas Incorrectas</p>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performance-message"></div>
+
+                <div class="results-actions">
+                    <button class="btn-primary" onclick="resetPractice()">Nueva Práctica</button>
+                    <button class="btn-secondary" onclick="navigateTo('stats')">Ver Estadísticas</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Estadísticas -->
+        <section id="stats" class="section">
+            <h2>Tus Estadísticas</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card-large">
+                    <h3>Resumen General</h3>
+                    <div class="stat-row">
+                        <span>Total de Prácticas:</span>
+                        <strong id="stat-total-sessions">0</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Total de Preguntas:</span>
+                        <strong id="stat-total-questions">0</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Respuestas Correctas:</span>
+                        <strong id="stat-correct">0</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Tasa de Aciertos:</span>
+                        <strong id="stat-success-rate">0%</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Mejor Racha:</span>
+                        <strong id="stat-best-streak">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card-large">
+                    <h3>Rendimiento por Categoría</h3>
+                    <div id="category-stats"></div>
+                </div>
+
+                <div class="stat-card-large">
+                    <h3>Rendimiento por Nivel</h3>
+                    <div id="difficulty-stats"></div>
+                </div>
+            </div>
+
+            <div class="stats-actions">
+                <button class="btn-secondary" onclick="exportStats()">Exportar Estadísticas</button>
+                <button class="btn-danger" onclick="resetStats()">Reiniciar Estadísticas</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Interview Coach - Prepárate para el éxito en tus entrevistas técnicas</p>
+        </div>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="study-content.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
