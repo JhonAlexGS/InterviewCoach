@@ -861,5 +861,640 @@ window.addEventListener('scroll', handleScroll);</code></pre>
             { name: "CSS Tricks", url: "https://css-tricks.com" },
             { name: "Frontend Masters", url: "https://frontendmasters.com" }
         ]
+    },
+    backend: {
+        title: "Backend Development",
+        icon: "⚙️",
+        description: "Construye APIs robustas, escalables y seguras",
+        topics: [
+            {
+                level: "Junior",
+                title: "Fundamentos de Backend",
+                sections: [
+                    {
+                        heading: "Arquitectura Cliente-Servidor",
+                        content: `
+                            <p><strong>¿Qué es la Arquitectura Cliente-Servidor?</strong></p>
+                            <p>Es un modelo de diseño de software donde las tareas se reparten entre proveedores de recursos o servicios (servidores) y los solicitantes (clientes).</p>
+
+                            <p><strong>Componentes:</strong></p>
+                            <ul>
+                                <li><strong>Cliente:</strong> Interfaz de usuario (navegador, app móvil, etc.)</li>
+                                <li><strong>Servidor:</strong> Procesa peticiones y envía respuestas</li>
+                                <li><strong>Protocolo:</strong> HTTP/HTTPS para comunicación</li>
+                                <li><strong>Base de Datos:</strong> Almacenamiento persistente de datos</li>
+                            </ul>
+
+                            <p><strong>Flujo de Comunicación:</strong></p>
+                            <pre><code>1. Cliente envía HTTP Request
+   ↓
+2. Servidor recibe y procesa
+   ↓
+3. Servidor consulta Base de Datos (si necesario)
+   ↓
+4. Servidor envía HTTP Response
+   ↓
+5. Cliente recibe y muestra datos</code></pre>
+
+                            <p><strong>Ejemplo de Request/Response:</strong></p>
+                            <pre><code>// REQUEST
+GET /api/users/123 HTTP/1.1
+Host: ejemplo.com
+Authorization: Bearer token123
+Accept: application/json
+
+// RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 123,
+  "name": "Juan Pérez",
+  "email": "juan@ejemplo.com"
+}</code></pre>
+                        `
+                    },
+                    {
+                        heading: "APIs REST - Principios Fundamentales",
+                        content: `
+                            <p><strong>¿Qué es REST?</strong></p>
+                            <p>REST (Representational State Transfer) es un estilo arquitectónico para diseñar APIs web. Define un conjunto de restricciones y principios para crear servicios web escalables.</p>
+
+                            <p><strong>Principios REST:</strong></p>
+                            <ul>
+                                <li><strong>Stateless:</strong> Cada petición es independiente, sin estado en servidor</li>
+                                <li><strong>Client-Server:</strong> Separación de responsabilidades</li>
+                                <li><strong>Cacheable:</strong> Las respuestas deben indicar si son cacheables</li>
+                                <li><strong>Uniform Interface:</strong> Interfaz consistente y predecible</li>
+                                <li><strong>Layered System:</strong> Arquitectura en capas</li>
+                            </ul>
+
+                            <p><strong>Métodos HTTP y sus Usos:</strong></p>
+                            <pre><code>GET    - Obtener recursos (lectura)
+         Ejemplo: GET /api/users - Lista todos los usuarios
+                  GET /api/users/123 - Usuario específico
+
+POST   - Crear nuevos recursos
+         Ejemplo: POST /api/users - Crear nuevo usuario
+         Body: { "name": "Ana", "email": "ana@test.com" }
+
+PUT    - Actualizar recurso completo (reemplazar)
+         Ejemplo: PUT /api/users/123 - Reemplazar usuario
+         Body: { "name": "Ana García", "email": "ana@test.com" }
+
+PATCH  - Actualización parcial
+         Ejemplo: PATCH /api/users/123 - Actualizar solo email
+         Body: { "email": "nuevo@test.com" }
+
+DELETE - Eliminar recursos
+         Ejemplo: DELETE /api/users/123 - Eliminar usuario</code></pre>
+
+                            <p><strong>Códigos de Estado HTTP Importantes:</strong></p>
+                            <ul>
+                                <li><strong>2xx - Éxito:</strong>
+                                    <ul>
+                                        <li>200 OK - Petición exitosa</li>
+                                        <li>201 Created - Recurso creado exitosamente</li>
+                                        <li>204 No Content - Éxito sin contenido de respuesta</li>
+                                    </ul>
+                                </li>
+                                <li><strong>4xx - Errores del Cliente:</strong>
+                                    <ul>
+                                        <li>400 Bad Request - Petición malformada</li>
+                                        <li>401 Unauthorized - No autenticado</li>
+                                        <li>403 Forbidden - No autorizado (autenticado pero sin permisos)</li>
+                                        <li>404 Not Found - Recurso no encontrado</li>
+                                        <li>422 Unprocessable Entity - Validación fallida</li>
+                                    </ul>
+                                </li>
+                                <li><strong>5xx - Errores del Servidor:</strong>
+                                    <ul>
+                                        <li>500 Internal Server Error - Error genérico del servidor</li>
+                                        <li>502 Bad Gateway - Error de gateway</li>
+                                        <li>503 Service Unavailable - Servicio no disponible</li>
+                                    </ul>
+                                </li>
+                            </ul>
+
+                            <p><strong>Diseño de URLs RESTful:</strong></p>
+                            <pre><code>// ✅ Buenas prácticas
+GET    /api/users                  // Lista de usuarios
+GET    /api/users/123              // Usuario específico
+POST   /api/users                  // Crear usuario
+PUT    /api/users/123              // Actualizar usuario
+DELETE /api/users/123              // Eliminar usuario
+GET    /api/users/123/posts        // Posts del usuario
+POST   /api/users/123/posts        // Crear post del usuario
+
+// ❌ Malas prácticas
+GET    /api/getUsers               // No usar verbos en URLs
+POST   /api/user/create            // Redundante
+GET    /api/users/deleteUser/123   // Verbo en URL
+GET    /api/USERS                  // Usar minúsculas</code></pre>
+                        `
+                    },
+                    {
+                        heading: "Node.js y Express Básico",
+                        content: `
+                            <p><strong>Servidor HTTP Básico con Node.js:</strong></p>
+                            <pre><code>// Servidor sin framework
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  // Configurar headers
+  res.setHeader('Content-Type', 'application/json');
+
+  // Routing básico
+  if (req.url === '/api/users' && req.method === 'GET') {
+    res.statusCode = 200;
+    res.end(JSON.stringify({ users: ['Juan', 'Ana'] }));
+  } else if (req.url === '/api/health' && req.method === 'GET') {
+    res.statusCode = 200;
+    res.end(JSON.stringify({ status: 'OK' }));
+  } else {
+    res.statusCode = 404;
+    res.end(JSON.stringify({ error: 'Not Found' }));
+  }
+});
+
+server.listen(3000, () => {
+  console.log('Servidor corriendo en http://localhost:3000');
+});</code></pre>
+
+                            <p><strong>Servidor con Express.js:</strong></p>
+                            <pre><code>const express = require('express');
+const app = express();
+
+// Middleware para parsear JSON
+app.use(express.json());
+
+// Middleware de logging
+app.use((req, res, next) => {
+  console.log(\`\${req.method} \${req.url}\`);
+  next();
+});
+
+// Rutas
+app.get('/api/users', (req, res) => {
+  res.json({
+    users: [
+      { id: 1, name: 'Juan' },
+      { id: 2, name: 'Ana' }
+    ]
+  });
+});
+
+app.get('/api/users/:id', (req, res) => {
+  const userId = req.params.id;
+  res.json({ id: userId, name: 'Usuario' });
+});
+
+app.post('/api/users', (req, res) => {
+  const newUser = req.body;
+  // Validación básica
+  if (!newUser.name || !newUser.email) {
+    return res.status(400).json({
+      error: 'Name and email are required'
+    });
+  }
+  // Crear usuario (simulado)
+  res.status(201).json({
+    id: Date.now(),
+    ...newUser
+  });
+});
+
+// Manejo de errores
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Something went wrong!' });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});</code></pre>
+
+                            <p><strong>Middleware en Express:</strong></p>
+                            <pre><code>// Middleware de aplicación
+app.use((req, res, next) => {
+  req.requestTime = Date.now();
+  next();
+});
+
+// Middleware de ruta específica
+app.use('/api/admin', (req, res, next) => {
+  if (!req.headers.authorization) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+});
+
+// Middleware de router
+const router = express.Router();
+router.use((req, res, next) => {
+  console.log('Router middleware');
+  next();
+});
+
+// Middleware de manejo de errores (4 parámetros)
+app.use((err, req, res, next) => {
+  res.status(err.status || 500).json({
+    error: err.message
+  });
+});</code></pre>
+                        `
+                    },
+                    {
+                        heading: "Manejo de Errores y Validación",
+                        content: `
+                            <p><strong>Validación de Datos de Entrada:</strong></p>
+                            <pre><code>// Validación manual
+app.post('/api/users', (req, res) => {
+  const { name, email, age } = req.body;
+
+  // Array para errores
+  const errors = [];
+
+  // Validar nombre
+  if (!name || name.trim().length < 2) {
+    errors.push('Name must be at least 2 characters');
+  }
+
+  // Validar email
+  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  if (!email || !emailRegex.test(email)) {
+    errors.push('Valid email is required');
+  }
+
+  // Validar edad
+  if (age && (age < 18 || age > 120)) {
+    errors.push('Age must be between 18 and 120');
+  }
+
+  // Si hay errores, retornar 400
+  if (errors.length > 0) {
+    return res.status(400).json({ errors });
+  }
+
+  // Crear usuario...
+  res.status(201).json({ name, email, age });
+});
+
+// Con librería de validación (express-validator)
+const { body, validationResult } = require('express-validator');
+
+app.post('/api/users',
+  // Validadores
+  body('name').trim().isLength({ min: 2 }).withMessage('Name too short'),
+  body('email').isEmail().withMessage('Invalid email'),
+  body('age').optional().isInt({ min: 18, max: 120 }),
+
+  // Handler
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
+    // Crear usuario...
+    res.status(201).json(req.body);
+  }
+);</code></pre>
+
+                            <p><strong>Manejo Centralizado de Errores:</strong></p>
+                            <pre><code>// Clase de error personalizada
+class AppError extends Error {
+  constructor(message, statusCode) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = true;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+// Middleware async error handler
+const asyncHandler = (fn) => {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+};
+
+// Uso en rutas
+app.get('/api/users/:id', asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id);
+
+  if (!user) {
+    throw new AppError('User not found', 404);
+  }
+
+  res.json(user);
+}));
+
+// Error handler global
+app.use((err, req, res, next) => {
+  err.statusCode = err.statusCode || 500;
+  err.status = err.status || 'error';
+
+  // Desarrollo: mostrar stack trace
+  if (process.env.NODE_ENV === 'development') {
+    res.status(err.statusCode).json({
+      status: err.status,
+      error: err,
+      message: err.message,
+      stack: err.stack
+    });
+  }
+  // Producción: ocultar detalles
+  else {
+    if (err.isOperational) {
+      res.status(err.statusCode).json({
+        status: err.status,
+        message: err.message
+      });
+    } else {
+      console.error('ERROR 💥', err);
+      res.status(500).json({
+        status: 'error',
+        message: 'Something went wrong'
+      });
+    }
+  }
+});</code></pre>
+                        `
+                    }
+                ]
+            },
+            {
+                level: "Mid-Level",
+                title: "Backend Intermedio",
+                sections: [
+                    {
+                        heading: "Autenticación y Autorización con JWT",
+                        content: `
+                            <p><strong>¿Qué es JWT (JSON Web Token)?</strong></p>
+                            <p>JWT es un estándar abierto (RFC 7519) que define una forma compacta y auto-contenida de transmitir información de forma segura entre partes como un objeto JSON.</p>
+
+                            <p><strong>Estructura de un JWT:</strong></p>
+                            <pre><code>// JWT tiene 3 partes separadas por puntos
+Header.Payload.Signature
+
+// Ejemplo real:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
+eyJ1c2VySWQiOiIxMjMiLCJuYW1lIjoiSnVhbiJ9.
+SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+
+// HEADER (Base64)
+{
+  "alg": "HS256",      // Algoritmo de firma
+  "typ": "JWT"         // Tipo de token
+}
+
+// PAYLOAD (Base64)
+{
+  "userId": "123",     // Claims personalizados
+  "name": "Juan",
+  "iat": 1516239022,   // Issued at (timestamp)
+  "exp": 1516242622    // Expiration (timestamp)
+}
+
+// SIGNATURE
+HMACSHA256(
+  base64UrlEncode(header) + "." + base64UrlEncode(payload),
+  secret
+)</code></pre>
+
+                            <p><strong>Implementación de Autenticación con JWT:</strong></p>
+                            <pre><code>const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+
+// Registro de usuario
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { email, password, name } = req.body;
+
+    // Verificar si usuario existe
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ error: 'User already exists' });
+    }
+
+    // Hash de contraseña
+    const hashedPassword = await bcrypt.hash(password, 12);
+
+    // Crear usuario
+    const user = await User.create({
+      email,
+      password: hashedPassword,
+      name
+    });
+
+    // Generar JWT
+    const token = jwt.sign(
+      { userId: user._id, email: user.email },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    res.status(201).json({
+      token,
+      user: {
+        id: user._id,
+        email: user.email,
+        name: user.name
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Login
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Buscar usuario
+    const user = await User.findOne({ email }).select('+password');
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
+    // Verificar contraseña
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
+    // Generar token
+    const token = jwt.sign(
+      { userId: user._id, email: user.email },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    res.json({
+      token,
+      user: {
+        id: user._id,
+        email: user.email,
+        name: user.name
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});</code></pre>
+
+                            <p><strong>Middleware de Autenticación:</strong></p>
+                            <pre><code>// Middleware para verificar token
+const authenticate = async (req, res, next) => {
+  try {
+    // Obtener token del header
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'No token provided' });
+    }
+
+    const token = authHeader.split(' ')[1];
+
+    // Verificar token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // Buscar usuario
+    const user = await User.findById(decoded.userId);
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' });
+    }
+
+    // Adjuntar usuario al request
+    req.user = user;
+    next();
+  } catch (error) {
+    if (error.name === 'JsonWebTokenError') {
+      return res.status(401).json({ error: 'Invalid token' });
+    }
+    if (error.name === 'TokenExpiredError') {
+      return res.status(401).json({ error: 'Token expired' });
+    }
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Uso en rutas protegidas
+app.get('/api/profile', authenticate, async (req, res) => {
+  res.json({
+    user: {
+      id: req.user._id,
+      email: req.user.email,
+      name: req.user.name
+    }
+  });
+});
+
+// Middleware de autorización por roles
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Unauthenticated' });
+    }
+
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({
+        error: 'Forbidden: Insufficient permissions'
+      });
+    }
+
+    next();
+  };
+};
+
+// Uso con roles
+app.delete('/api/users/:id',
+  authenticate,
+  authorize('admin', 'superadmin'),
+  async (req, res) => {
+    // Solo admin o superadmin pueden eliminar usuarios
+    await User.findByIdAndDelete(req.params.id);
+    res.status(204).send();
+  }
+);</code></pre>
+
+                            <p><strong>Refresh Tokens:</strong></p>
+                            <pre><code>// Generar access token y refresh token
+const generateTokens = (userId) => {
+  const accessToken = jwt.sign(
+    { userId },
+    process.env.JWT_SECRET,
+    { expiresIn: '15m' }  // Token corto
+  );
+
+  const refreshToken = jwt.sign(
+    { userId },
+    process.env.JWT_REFRESH_SECRET,
+    { expiresIn: '7d' }   // Token largo
+  );
+
+  return { accessToken, refreshToken };
+};
+
+// Login con refresh token
+app.post('/api/auth/login', async (req, res) => {
+  // ... validar credenciales ...
+
+  const { accessToken, refreshToken } = generateTokens(user._id);
+
+  // Guardar refresh token en DB
+  await RefreshToken.create({
+    token: refreshToken,
+    userId: user._id,
+    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+  });
+
+  res.json({ accessToken, refreshToken });
+});
+
+// Endpoint para renovar access token
+app.post('/api/auth/refresh', async (req, res) => {
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    return res.status(400).json({ error: 'Refresh token required' });
+  }
+
+  // Verificar que existe en DB
+  const storedToken = await RefreshToken.findOne({ token: refreshToken });
+  if (!storedToken) {
+    return res.status(401).json({ error: 'Invalid refresh token' });
+  }
+
+  try {
+    // Verificar firma del token
+    const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+
+    // Generar nuevo access token
+    const accessToken = jwt.sign(
+      { userId: decoded.userId },
+      process.env.JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+
+    res.json({ accessToken });
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid or expired refresh token' });
+  }
+});</code></pre>
+                        `
+                    }
+                ]
+            }
+        ],
+        resources: [
+            { name: "Node.js Documentation", url: "https://nodejs.org/docs" },
+            { name: "Express.js Guide", url: "https://expressjs.com/es/guide/routing.html" },
+            { name: "JWT.io", url: "https://jwt.io" },
+            { name: "REST API Tutorial", url: "https://restfulapi.net" },
+            { name: "MDN HTTP", url: "https://developer.mozilla.org/es/docs/Web/HTTP" }
+        ]
     }
 };
